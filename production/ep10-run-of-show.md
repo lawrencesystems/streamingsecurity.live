@@ -1,6 +1,7 @@
 # Streaming Security, EP10: Production Run of Show
 
-*Live stream Tue 2026-12-01 on the Lawrence Systems channel. Uploaded to the Streaming Security channel after the show. Hosts Tom Lawrence and Matt Lee.*
+*Live stream Tue 2026-12-01 on the Lawrence Systems channel. Uploaded to the Streaming
+Security channel Fri 2026-12-04. Hosts Tom Lawrence and Matt Lee.*
 
 Published so Matt and anyone watching can follow the prep. This is the production doc,
 not the show notes: it carries the running order, the per-story hooks, the deep dive plan,
@@ -10,7 +11,7 @@ and the chosen packaging. Show notes for aired episodes are in `content/episodes
 |---|---|
 | Episode | 10 |
 | Live stream | Tue 2026-12-01, Lawrence Systems channel |
-| Upload | Streaming Security channel, after the show |
+| Upload | Fri 2026-12-04, Streaming Security channel |
 | Hosts | Tom Lawrence, Matt Lee |
 | Title | Two Million Canaries, Three Breached Providers |
 | Thumb text | Prompts are egress |
