@@ -28,6 +28,7 @@ The Streaming Security show site. Read README.md first.
 - `controls` holds top-level CIS numbers only, never a placeholder such as `17.x`. `cves` holds only CVEs the body carries.
 - `disclosure` uses keys from `data/disclosures.yaml`; the build fails on an unknown key. A story that cites Huntress research or telemetry carries `huntress`.
 - "On the show" entries come from the episode transcript, not from the run of show.
+- Run `scripts/check-stories.py` before opening a pull request that touches `content/stories/`. It must pass for every page the pull request adds or changes.
 
 ## Story intake from Signal
 

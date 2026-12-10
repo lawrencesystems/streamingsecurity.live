@@ -71,6 +71,15 @@ An episode lists its stories with `stories: ["<slug>", ...]` in its notes front 
 
 The repo is public, so a draft is readable on GitHub before it is on the site. Nothing private goes in one.
 
+Check story pages before a pull request:
+
+```bash
+scripts/check-stories.py                 # every page in content/stories/
+scripts/check-stories.py content/stories/<slug>.md
+```
+
+It fails on an em dash, a missing front matter field or body section, a `controls` entry that is not a top-level CIS number, a CVE the body does not carry, an unknown disclosure key, a claim with no source number, a source number with no source, a source with no read date, and, compared with `origin/main` (`--base` to change it), any source on an existing page that was renumbered or deleted. Python standard library only.
+
 ## The Laws
 
 `/laws/` and the homepage "cat laws.txt" section come from `data/laws.yaml`. Add a new law at the end of the list; the numbering and the "The Two Laws" count update themselves. `episodes:` lists the episode numbers where a law came up, and links to their notes.
