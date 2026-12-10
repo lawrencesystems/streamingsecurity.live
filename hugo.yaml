@@ -2,12 +2,17 @@ baseURL: https://streamingsecurity.live/
 languageCode: en-us
 title: Streaming Security
 enableRobotsTXT: true
-disableKinds: [section, rss]
+disableKinds: [rss]
 
 # Show notes live in content/episodes/<number>.md and publish at /ep/<number>/.
+# Story pages live in content/stories/<slug>.md and publish at /stories/<slug>/.
+# The episodes section page itself is switched off in content/episodes/_index.md.
 permalinks:
   page:
     episodes: /ep/:contentbasename/
+    stories: /stories/:slug/
+  section:
+    stories: /stories/
   term:
     controls: /controls/:slug/
 

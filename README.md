@@ -34,12 +34,42 @@ The file holds only what YouTube does not know. Title, thumbnail, date, and leng
 | `controls` | CIS Controls v8.1 numbers, as strings: `["7", "8"]`. Each one lists the episode on `/controls/<n>/` |
 | `cves` | CVE IDs, linked to NVD |
 | `chapters` | `{ t: "4:12", title: "..." }` entries that link to that point in the video |
+| `stories` | Story page slugs this episode covered, listed in the sidebar |
 
 The body is ordinary Markdown. Use `##` for each story.
 
 When an episode has notes, its homepage card links to the notes page and shows a "Show notes" badge. Without notes it links straight to YouTube, so notes can arrive after the stream.
 
-`/controls/` lists all 18 CIS Controls and how many episodes mapped a story to each. Control names live in `data/cis_controls.yaml`.
+`/controls/` lists all 18 CIS Controls and how many episodes and story pages mapped a story to each. Control names live in `data/cis_controls.yaml`.
+
+## Story pages
+
+One page per story, built up across episodes, at `content/stories/<slug>.md`, published at `/stories/<slug>/`. The page carries the story's facts, sources, open questions and verify items, so episode notes and the run of show point at it instead of keeping their own copies. The rules for writing one are in the `streaming-security-story-wiki` skill; the shape is in `archetypes/stories.md`. Start one with:
+
+```bash
+hugo new content stories/<slug>.md
+```
+
+| Front matter | What it does |
+| --- | --- |
+| `draft` | `true` until the first episode that covers the story has aired. Drafts are never built, so they appear in no page, list, control page or sitemap |
+| `status` | `developing`, `stable` or `closed`. Groups the `/stories/` list |
+| `summary` | One or two sentences, shown in lists and used as the meta description |
+| `episodes` | Episode numbers that covered the story on air. Links to their notes |
+| `assigned` | The unaired episode the story is assigned to, or `null` |
+| `controls` | Top-level CIS numbers as strings, never `17.x`. Lists the story on `/controls/<n>/` under its own heading |
+| `cves` | Only CVEs the body carries, linked to NVD |
+| `disclosure` | Keys from `data/disclosures.yaml`, for example `[huntress]`. The line renders wherever the story appears; an unknown key fails the build |
+| `law` | `"1"`, `"2"`, `"neither"`, or `""` until the hosts call it |
+| `open_questions` | What the show still owes the audience. Rendered in the sidebar as open or answered on air |
+| `verify` | Claims to verify before citing again. Not rendered |
+| `lastmod` | The date the page was last updated |
+
+The body keeps the same sections on every page: What happened, Timeline, Confirmed, Vendor-attested, Assessed, Alleged, Hype check, Controls, On the show, Corrections, Sources. Vendor-attested holds what a vendor has acknowledged about its own incident that nobody else has confirmed.
+
+An episode lists its stories with `stories: ["<slug>", ...]` in its notes front matter. A story that is still a draft drops out of that list until it is published.
+
+The repo is public, so a draft is readable on GitHub before it is on the site. Nothing private goes in one.
 
 ## The Laws
 

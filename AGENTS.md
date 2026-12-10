@@ -15,6 +15,20 @@ The Streaming Security show site. Read README.md first.
 - Run `scripts/fetch-episodes.py` then `hugo --gc --minify` before opening a pull request; the build must finish with no errors or warnings.
 - Publishing is a separate step: only `deploy/publish.sh`, only from a clean checkout of `main`, and only when Tom asks.
 
+## Story pages
+
+`content/stories/<slug>.md`, one page per story, kept current across episodes. The full rules are in the `streaming-security-story-wiki` skill; these are the ones that protect the published site.
+
+- A story page is `draft: true` until the first episode covering it has aired. The repo is public, so a draft is public on GitHub: nothing private in it.
+- The file name is the slug, and the `slug` field matches it.
+- Keep claims in their own section: Confirmed, Vendor-attested, Assessed, Alleged. Never merge tiers in one sentence, and never move a claim up a tier without the source that justifies it. Vendor-attested is what the vendor says about its own incident and nobody else has confirmed.
+- Every claim carries a source number, and every source carries the date it was read. Sources are append-only: new ones go at the end, never renumbered, never deleted.
+- When a living source changes, keep the earlier claim, mark it superseded in one line, and add the new claim beside it.
+- Once a page is published, a change to a fact already on it gets a dated entry under Corrections. Before first publication, fix in place.
+- `controls` holds top-level CIS numbers only, never a placeholder such as `17.x`. `cves` holds only CVEs the body carries.
+- `disclosure` uses keys from `data/disclosures.yaml`; the build fails on an unknown key. A story that cites Huntress research or telemetry carries `huntress`.
+- "On the show" entries come from the episode transcript, not from the run of show.
+
 ## Story intake from Signal
 
 Tom and Matt drop story links into the Signal group "Streaming show notes" and

@@ -1,0 +1,106 @@
+{{ define "main" }}
+{{ $slug := .File.ContentBaseName }}
+{{ $status := .Params.status | default "developing" }}
+{{ $epPages := where site.RegularPages "Section" "episodes" }}
+<main id="main" class="section ep-page">
+  <div class="wrap">
+    <div class="term">
+    {{ partial "titlebar.html" (printf "~/stories/%s" $slug) }}
+    <div class="term-body">
+      <p class="label"><span class="prompt">~#</span> cat stories/{{ $slug }}.md</p>
+
+      <header class="story-head">
+        <p class="ep-meta">
+          <span class="status status-{{ $status | urlize }}">{{ $status }}</span>
+          {{ if not .Lastmod.IsZero }}<span>updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "Jan 2, 2006" }}</time></span>{{ end }}
+        </p>
+        <h1 class="ep-h1">{{ .Title }}</h1>
+        {{ with .Params.summary }}<p class="ep-desc">{{ . }}</p>{{ end }}
+        {{ partial "disclosure.html" .Params.disclosure }}
+      </header>
+
+      <div class="ep-grid">
+        <article class="prose notes">
+          {{ .Content }}
+        </article>
+
+        <aside class="ep-side">
+          {{ with .Params.episodes }}
+          <section class="side-block">
+            <h2 class="side-label"><span class="prompt">~#</span> on the show</h2>
+            <ul class="chips">
+              {{ range sort . }}
+              {{ $n := . }}
+              {{ $ep := index (where $epPages "Params.episode" $n) 0 }}
+              <li>{{ with $ep }}<a href="{{ .RelPermalink }}"><span class="chip-n">EP {{ $n }}</span> {{ .Title | strings.TrimPrefix (printf "EP%d: " $n) }}</a>{{ else }}<span class="chip-n">EP {{ $n }}</span>{{ end }}</li>
+              {{ end }}
+            </ul>
+          </section>
+          {{ end }}
+
+          {{ with .Params.open_questions }}
+          <section class="side-block">
+            <h2 class="side-label"><span class="prompt">~#</span> open questions</h2>
+            <ul class="oq">
+              {{ range . }}
+              <li class="{{ if .closed }}is-closed{{ else }}is-open{{ end }}">
+                <span class="oq-state">{{ if .closed }}answered on EP {{ .closed }}{{ else }}open{{ with .raised }}, since EP {{ . }}{{ end }}{{ end }}</span>
+                <span class="oq-q">{{ .q }}</span>
+                {{ if and .closed .answer }}<span class="oq-a">{{ .answer }}</span>{{ end }}
+              </li>
+              {{ end }}
+            </ul>
+          </section>
+          {{ end }}
+
+          {{ with .Params.law }}
+          <section class="side-block">
+            <h2 class="side-label"><span class="prompt">~#</span> law</h2>
+            {{ if eq (string .) "neither" }}
+            <p class="side-list">Neither law applies.</p>
+            {{ else }}
+            {{ $i := sub (int .) 1 }}
+            {{ with index site.Data.laws.laws $i }}
+            <ul class="chips"><li><a href="/laws/#law-{{ add $i 1 }}"><span class="chip-n">Law {{ add $i 1 }}</span> {{ .name }}</a></li></ul>
+            {{ end }}
+            {{ end }}
+          </section>
+          {{ end }}
+
+          {{ with .GetTerms "controls" }}
+          <section class="side-block">
+            <h2 class="side-label"><span class="prompt">~#</span> controls</h2>
+            <ul class="chips">
+              {{ range . }}
+              {{ $id := int .Title }}
+              {{ $name := "" }}{{ range site.Data.cis_controls.controls }}{{ if eq .id $id }}{{ $name = .name }}{{ end }}{{ end }}
+              <li><a href="{{ .RelPermalink }}"><span class="chip-n">CIS {{ $id }}</span> {{ $name }}</a></li>
+              {{ end }}
+            </ul>
+          </section>
+          {{ end }}
+
+          {{ with .Params.cves }}
+          <section class="side-block">
+            <h2 class="side-label"><span class="prompt">~#</span> cves</h2>
+            <ul class="cves">
+              {{ range . }}<li><a href="https://nvd.nist.gov/vuln/detail/{{ . }}">{{ . }}</a></li>{{ end }}
+            </ul>
+          </section>
+          {{ end }}
+
+          {{ range $k := slice "vendors" "products" "actors" }}
+          {{ with index $.Params $k }}
+          <section class="side-block">
+            <h2 class="side-label"><span class="prompt">~#</span> {{ $k }}</h2>
+            <p class="side-list">{{ delimit . ", " }}</p>
+          </section>
+          {{ end }}
+          {{ end }}
+        </aside>
+      </div>
+    </div>
+    </div>
+  </div>
+</main>
+{{ end }}

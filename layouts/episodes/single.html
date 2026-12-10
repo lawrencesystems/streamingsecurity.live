@@ -52,6 +52,21 @@
           </section>
           {{ end }}
 
+          {{/* Story pages this episode covered. A draft story is not built, so GetPage finds
+               nothing and it drops out of the list until its first episode has aired. */}}
+          {{ $stories := slice }}
+          {{ range .Params.stories }}{{ with site.GetPage (printf "/stories/%s" .) }}{{ $stories = $stories | append . }}{{ end }}{{ end }}
+          {{ with $stories }}
+          <section class="side-block">
+            <h2 class="side-label"><span class="prompt">~#</span> stories</h2>
+            <ul class="chips">
+              {{ range . }}
+              <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ partial "disclosure.html" .Params.disclosure }}</li>
+              {{ end }}
+            </ul>
+          </section>
+          {{ end }}
+
           {{ with .GetTerms "controls" }}
           <section class="side-block">
             <h2 class="side-label"><span class="prompt">~#</span> controls</h2>

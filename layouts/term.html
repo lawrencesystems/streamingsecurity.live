@@ -1,16 +1,21 @@
 {{ define "main" }}
 {{ $id := int .Title }}
 {{ $name := "" }}{{ range site.Data.cis_controls.controls }}{{ if eq .id $id }}{{ $name = .name }}{{ end }}{{ end }}
+{{ $episodes := where .Pages "Section" "episodes" }}
+{{ $stories := where .Pages "Section" "stories" }}
 <main id="main" class="section">
   <div class="wrap">
     <div class="term">
     {{ partial "titlebar.html" (printf "~/controls/%02d" $id) }}
     <div class="term-body">
-      <p class="label"><span class="prompt">~#</span> grep -l "CIS {{ $id }}" episodes/*</p>
+      <p class="label"><span class="prompt">~#</span> grep -l "CIS {{ $id }}" episodes/* stories/*</p>
       <h1 class="page-h1"><span class="chip-n">CIS {{ $id }}</span> {{ $name }}</h1>
-      <p class="lead">Episodes where a story was mapped to CIS Control {{ $id }}. <a href="/controls/">All controls</a></p>
+      <p class="lead">Episodes and story pages where a story was mapped to CIS Control {{ $id }}. <a href="/controls/">All controls</a></p>
+
+      {{ with $episodes }}
+      <h2 class="side-label"><span class="prompt">~#</span> episodes ({{ len . }})</h2>
       <ol class="episodes ep-compact">
-        {{ range sort .Pages "Params.episode" "desc" }}
+        {{ range sort . "Params.episode" "desc" }}
         {{ $e := partial "episode-data.html" . }}
         <li class="ep">
           <a href="{{ .RelPermalink }}" class="ep-link">
@@ -28,6 +33,14 @@
         </li>
         {{ end }}
       </ol>
+      {{ end }}
+
+      {{ with $stories }}
+      <h2 class="side-label term-sub"><span class="prompt">~#</span> stories ({{ len . }})</h2>
+      <ol class="stories">
+        {{ range sort . "Lastmod" "desc" }}{{ partial "story-row.html" . }}{{ end }}
+      </ol>
+      {{ end }}
     </div>
     </div>
   </div>
