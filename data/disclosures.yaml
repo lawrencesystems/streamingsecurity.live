@@ -1,0 +1,5 @@
+# Disclosure lines, keyed by the value used in a story's `disclosure:` front matter.
+# The text renders wherever the story appears: on its own page, in an episode's story list,
+# and on the /controls/ pages. Wording comes from Tom; the huntress line is the one the EP8
+# show notes already use.
+huntress: Tom works at Huntress, which published analysis cited here.

@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{ $all := .RegularPages }}
+<main id="main" class="section">
+  <div class="wrap">
+    <div class="term">
+    {{ partial "titlebar.html" "~/stories" }}
+    <div class="term-body">
+      <h1 class="label"><span class="prompt">~#</span> ls -t stories/</h1>
+      {{ with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
+      {{ if $all }}
+        {{ range slice "developing" "stable" "closed" }}
+          {{ $s := . }}
+          {{ with where $all "Params.status" $s }}
+          <h2 class="side-label"><span class="prompt">~#</span> status={{ $s }} ({{ len . }})</h2>
+          <ol class="stories">
+            {{ range sort . "Lastmod" "desc" }}{{ partial "story-row.html" . }}{{ end }}
+          </ol>
+          {{ end }}
+        {{ end }}
+      {{ else }}
+      <p class="empty">ls: no published stories yet.</p>
+      {{ end }}
+    </div>
+    </div>
+  </div>
+</main>
+{{ end }}

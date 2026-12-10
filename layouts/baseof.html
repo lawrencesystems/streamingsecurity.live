@@ -7,7 +7,7 @@
   {{ if and (eq .Kind "term") (eq .Data.Plural "controls") }}{{ $name = printf "CIS Control %s" .Title }}{{ end }}
   {{ $title := cond .IsHome (printf "%s | Live on Tuesdays" site.Title) (printf "%s | %s" $name site.Title) }}
   <title>{{ $title }}</title>
-  {{ $desc := .Description | default site.Params.description }}
+  {{ $desc := .Description | default .Params.summary | default site.Params.description }}
   <meta name="description" content="{{ $desc }}">
   <link rel="canonical" href="{{ .Permalink }}">
   <meta name="theme-color" content="#0c1f17">

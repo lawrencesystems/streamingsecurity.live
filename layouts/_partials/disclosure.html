@@ -1,0 +1,12 @@
+{{- /* Disclosure lines for a story. Takes the story's `disclosure` list (or nil) and renders the
+     matching text from data/disclosures.yaml. An unknown key fails the build rather than
+     silently shipping a page without its disclosure. */ -}}
+{{- with . -}}
+  {{- range . -}}
+    {{- with index site.Data.disclosures . -}}
+<p class="disclosure"><span class="disc-tag">disclosure</span> {{ . }}</p>
+    {{- else -}}
+      {{- errorf "disclosure key %q is not defined in data/disclosures.yaml" . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
