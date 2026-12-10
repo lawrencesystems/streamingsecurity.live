@@ -19,7 +19,7 @@ open_questions:
     check: "The MSRC update guide record and the CISA KEV entry [1] [3]."
     closed: null
     answer: ""
-    note: "Read 2026-12-10: MSRC shows publiclyDisclosed: No, exploited: No, latestSoftwareRelease: Exploitation More Likely, severity Critical, 9.8."
+    note: "Read 2026-12-10: MSRC shows publiclyDisclosed: No, exploited: No, latestSoftwareRelease: Exploitation More Likely, severity Critical, 9.8. Superseded the same day: a later read of the MSRC record on 2026-12-10 shows exploited: Yes, with latestRevisionDate still 2026-12-09, so the flag changed without a new revision date [1]."
   - q: "How many organizations were hit in total, against one vendor's telemetry?"
     raised: 11
     check: "Huntress's post revisions, and whether GreyNoise, watchTowr or CISA publish a count [3] [4] [5]."
@@ -84,6 +84,7 @@ Facts that stand on a primary record or on two independent parties.
 - CVE-2026-142748 is a code injection flaw (CWE-94) in the ASP.NET dynamic compilation pipeline on .NET Framework, exploitable over the network without authentication, CVSS 3.1 base 9.8 scored by Microsoft. [1] [2]
 - Microsoft published the fix on 2026-12-08 in the December 2026 .NET Framework updates, rated Critical, impact remote code execution. [1] [2]
 - Microsoft's exploitation rating is "Exploitation More Likely". [1] As read on 2026-12-10 the same record shows `exploited: No` and `publiclyDisclosed: No`. [1]
+- Superseded the same day: a later read of the MSRC record on 2026-12-10 shows `exploited: Yes`, while `latestRevisionDate` still reads 2026-12-09. Microsoft now agrees with CISA that it is exploited, and the record gives no date for the change. [1]
 - CISA added it to KEV on 2026-12-09, due 2026-12-12, with forensic triage required and ransomware campaign use listed as unknown. [3]
 - Exploitation in the wild is confirmed by more than one independent party: Huntress, Recon InfoSec, GreyNoise, watchTowr, Palo Alto Networks Unit 42 and Wiz are all named in reporting. [4] [5] [7] [8]
 - The exploit needs no custom code on the target: it reaches a page that ships with Windows, so any IIS server running classic ASP.NET on .NET Framework is exposed until patched. [7]
@@ -125,8 +126,8 @@ Named parties and their stated findings.
 The headline holds: a critical pre-authentication RCE went from patch to mass exploitation in
 about a day, and that is entirely consistent with the primaries. [1] [3] [4] [5] Four things
 to keep precise. First, the only counts published are one vendor's telemetry, revised as it
-goes, and "2,261 hosts" is not an industry total. [4] Second, Microsoft has not marked the
-CVE as exploited while CISA has, which is worth saying out loud rather than smoothing over.
+goes, and "2,261 hosts" is not an industry total. [4] Second, Microsoft had not marked the
+CVE as exploited while CISA had, which is worth saying out loud rather than smoothing over. (Superseded later on 2026-12-10: the MSRC record now reads exploited: Yes, with no new revision date. [1])
 [1] [3] Third, the persistence claim is real but conditional: it depends on the machine key
 having been taken, and no source publishes how often that happened. [4] [7] Fourth, the
 community page at nemesiis.org is a snapshot dated 2026-12-08 that still says there is no
