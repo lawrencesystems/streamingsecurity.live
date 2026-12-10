@@ -7,7 +7,7 @@ summary: "Attackers abused GL.iNet's GoodCloud cloud service in November 2026 to
 episodes: []
 assigned: 11
 cves: []
-controls: ["4", "5", "12", "13", "16", "17"]
+controls: ["4", "6", "12", "13", "15", "17"]
 vendors: ["GL.iNet"]
 products: ["GoodCloud", "AstroWarp / SD-WAN", "GL.iNet routers", "GL.iNet KVMs"]
 actors: []
@@ -54,8 +54,6 @@ verify:
   - "RemoteToHome's counts change between reads: 216 routers reached and 175 affected as of the repo's 2026-12-09 review. Re-read before quoting a number on air."
   - "That a GL.iNet staff account called 170.39.226.219 malicious on 2026-11-21. This comes from the intake research and was not re-read for this page."
   - "Whether the forensic firm is now retained. The 2026-12-04 timeline says GL.iNet is in the process of retaining one; the EP11 sheet says it is retained."
-  - "CIS 13.11 as the detection mapping. In CIS v8.1, 13.11 is alert threshold tuning and 13.3 is network intrusion detection. Confirm which the sheet meant."
-  - "CIS 4.8 and 5.4 as the credential rotation mapping. Check them against the safeguard titles before publishing."
 lastmod: 2026-12-10
 ---
 
@@ -160,12 +158,14 @@ are RemoteToHome's first-sweep figures, and the current ones are higher. [3] [4]
 No control stops a vendor from doing this. What a control can do is limit the blast radius
 and detect it.
 
-- **CIS 12.2 and 12.4:** egress control and network architecture. A router dialling out to a host you did not choose is an egress event, and netflow or Zeek will see it where a vulnerability scanner will not.
-- **CIS 13.11:** detection, as the sheet maps it. See the verify list.
-- **CIS 4.8 and 5.4:** the rotation that follows: VPN profiles revoked on the server, the router's SSH keys removed from every machine that trusts them, WireGuard peers re-keyed, and the admin password replaced. See the verify list.
-- **CIS 16.1 and 16.11:** knowing what is in the firmware you install, when the client that carries the flaw ships as compiled code. [3]
-- **CIS 17:** incident response, including evidence before reboot. Only the empty state file survives a restart. [3]
-- **Before any of them:** decide whether a router needs a cloud management account at all. If it does, treat that channel as tier zero.
+- **CIS 4.8, uninstall or disable unnecessary services:** switch off cloud management the router does not need. On some KVM models cloud services are on by default, even before the device is linked to an account. [1]
+- **CIS 12.2 and 12.3, secure network architecture and securely managed network infrastructure:** decide whether a router needs a cloud management account at all. If it does, treat that channel as tier zero.
+- **CIS 12.6, secure network management protocols:** the vendor's own root shells ran in plain text. [3]
+- **CIS 13.6 and 13.3, network flow logs and network intrusion detection:** a router dialling out to a host you did not choose is an egress event. Flow logs or Zeek will see it where a vulnerability scanner will not.
+- **CIS 6.2, an access revoking process:** revoke VPN profiles on the server, remove the router's SSH keys from every machine that trusts them, re-key WireGuard peers, and replace the admin password.
+- **CIS 15.4 and 15.6, security requirements in service provider contracts, and monitoring service providers:** what the vendor must tell you, and when. Here customers learned two weeks later that the vendor had been on their routers. [1]
+- **CIS 17.4, an incident response process:** evidence before reboot, since only the empty state file survives a restart. [3]
+- **Not a customer control:** CIS 16 covers the vendor's own development. A router client that runs a cloud value as root unchecked is a CIS 16 failure at GL.iNet, and no customer safeguard reaches inside it.
 - **NIS2 / ENISA:** not mapped yet.
 
 ## On the show
