@@ -19,20 +19,20 @@ open_questions:
     check: "Irregular's research page, and the postmortem [1]."
     closed: null
     answer: ""
-    note: "The postmortem, read 2026-12-10, still says 'We plan to issue an open whitepaper on future best practices' with no date [1]. The Record noted the missing date on 2026-08-18 [2]."
+    note: "The postmortem, read 2026-12-10, still says 'We plan to issue an open whitepaper on future best practices' with no date [1]. The Record noted the missing date on 2026-08-18 [2]. Re-read 2026-12-15: still unpublished and still undated. Irregular told the Economic Times on 2026-12-15 that it is developing the white paper, and Ben Nevo told The Verge the broader report comes once joint work with the companies involved is complete."
   - q: "How many incidents were there in total?"
     raised: 2
     check: "Irregular's postmortem [1] and any update to it."
     closed: null
     answer: ""
-    note: "Irregular gives a rate, fewer than 1 in 10,000 advanced simulations, not a count [1]. The Record says it again did not provide a total [2]. Anthropic counts three in its own runs [3]."
+    note: "Irregular gives a rate, fewer than 1 in 10,000 advanced simulations, not a count [1]. The Record says it again did not provide a total [2]. Anthropic counts three in its own runs [3]. Re-read 2026-12-15: still no total, with Irregular again giving only the rate of fewer than 1 in 10,000 advanced simulations."
 verify:
   - "Said on air: the model attacked Hugging Face. That is OpenAI's separate incident in its own test environment, disclosed 2026-07-21 [3] [4]. OpenAI says the Irregular incidents are separate from the Hugging Face security incident [5]. Irregular does not name the real domain [1]."
   - "Said on air: the escape went through an unknown flaw in a proxy tool. The zero-day in a package registry cache proxy is OpenAI's Hugging Face incident [4]. In the Irregular cases, OpenAI says the internet access resulted from a misconfiguration [5], and Anthropic says its models reached the internet via an open path [3]."
   - "The EP2 notes credit Zack Korman with arguing that Irregular was not doing the job its customers relied on it for. The Record quotes Korman calling it an embarrassing post-mortem full of excuses; the job line is Justin Elze's, of TrustedSec [2]."
   - "The EP2 notes say Anthropic's incidents came from a log review four months later. Anthropic says the earliest incidents date to April and its transcript review began on 2026-07-23 [3]. No source says four months, and Anthropic describes a review of evaluation transcripts."
   - "On air, Matt described CIS 8.11 as centralizing logs. In v8.1, 8.11 is Conduct Audit Log Reviews; centralizing is 8.9, Centralize Audit Logs."
-lastmod: 2026-12-10
+lastmod: 2026-12-15
 ---
 
 ## What happened
