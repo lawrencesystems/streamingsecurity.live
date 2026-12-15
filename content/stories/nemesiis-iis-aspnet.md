@@ -3,10 +3,10 @@ title: "NemesIIS (CVE-2026-142748): mass exploitation of classic ASP.NET on IIS"
 slug: nemesiis-iis-aspnet
 draft: true
 status: developing
-summary: "A pre-authentication code injection flaw in classic ASP.NET on .NET Framework let an unauthenticated attacker run code on IIS servers with a single crafted request. Microsoft fixed it on 2026-12-08, exploitation began the next day, and stolen ASP.NET machine keys outlast the patch."
+summary: "A pre-authentication code injection flaw in classic ASP.NET on .NET Framework let an unauthenticated attacker run code on IIS servers with a single crafted request. Microsoft fixed it on 2026-12-08, exploitation began the next day, and by 2026-12-14 a self-spreading worm was automating the hunt. Stolen ASP.NET machine keys outlast the patch."
 episodes: []
 assigned: 11
-cves: ["CVE-2026-142748", "CVE-2026-145705"]
+cves: ["CVE-2026-142748", "CVE-2026-145705", "CVE-2026-105519"]
 controls: ["3", "4", "7", "8", "12", "13", "16", "17", "18"]
 vendors: ["Microsoft"]
 products: ["IIS", ".NET Framework", "classic ASP.NET", "RD Web Access", "Exchange (Outlook on the web)", "WSUS", "Citrix"]
@@ -49,7 +49,11 @@ verify:
   - "Huntress's live post was blocked by bot protection to the research host on 2026-12-10 and was read from a Wayback snapshot of that date. Cite it as archived if the wording matters."
   - "nemesiis.org carries a dated snapshot line of 2026-12-08 21:10 UTC and still says the CVE is not in KEV and that no exploitation is reported. It is stale on both points [6]."
   - "The claim that a stolen machine key allows code execution on a fully patched server is documented ASP.NET behaviour and is reported by two independent parties, but it depends on the key having been taken, which is not measured publicly."
-lastmod: 2026-12-10
+  - "The worm reporting was read from ESET's X thread and BleepingComputer, not from an ESET long-form publication, and the X thread was seen as a search-result snippet rather than fetched. If ESET publishes a fuller write-up, re-read it before quoting a mechanism detail."
+  - "ESET has not named or described the next-stage payload, so nothing about what the worm ultimately installs is supported by any source read here."
+  - "The counts from Previdian, Acronis, Unit 42, Sophos, ThreatDown, Arctic Wolf, SOCRadar and Infrawatch reached this page through one outlet relaying each vendor rather than from their own publications. Re-read each at source before quoting a figure on air."
+  - "CVE-2026-105519, reported as an out-of-band IIS update on 2026-12-10 with a reboot warning, was seen only in secondary summaries, so its status, scope and Microsoft reference are unverified." 
+lastmod: 2026-12-15
 ---
 
 ## What happened
@@ -64,7 +68,11 @@ Vulnerabilities catalog on 2026-12-09 with a due date of 2026-12-12 and mandator
 triage. [3] [5] [7] The follow-on activity is the part that outlasts a patch: attackers
 searched for the ASP.NET machine key, and a party holding that key can forge ViewState and
 return to a fully patched server. [4] [7] The only published counts so far come from one
-vendor's telemetry. [4] [5]
+vendor's telemetry. [4] [5] By 2026-12-14 the wave had a self-spreading worm attached to it,
+named NemesIIS Autohunt by its authors, which discovers and exploits internet-facing IIS and
+ASP.NET servers on its own and reports each infection back to a command-and-control server.
+The next-stage payload it fetches is not named or described by anyone who has published on it.
+[12] [13]
 
 ## Timeline
 
@@ -76,6 +84,11 @@ All times UTC.
 - **2026-12-09 21:00:** Huntress reports more than 1,579 servers in about 1,437 organizations across 950 partners, at a sustained rate of 20 to 40 hosts every 15 minutes. [4]
 - **2026-12-09 17:16 to 19:15:** A parallel wave against Remote Desktop gateways and servers running IIS-based RD Web Access affects 29 hosts. [4]
 - **2026-12-10 02:30:** Huntress reports 2,261 hosts. [4]
+- **2026-12-12 13:33:** Huntress's count reaches at least 3,395 servers in about 3,066 organizations across 1,584 partners. [4]
+- **2026-12-12:** CISA's KEV remediation due date passes. [3]
+- **2026-12-14 17:40:** ESET discloses a self-spreading worm that it says is named NemesIIS Autohunt by its authors, built to discover, exploit and report internet-facing IIS and ASP.NET servers. [12] [13]
+- **2026-12-14:** AhnLab researcher Minseok Cha reports a second variant found in South Korea with a slightly different payload URL. [13]
+- **2026-12-15:** Reporting notes that ESET has not named the next-stage payload, and that BleepingComputer has asked the company for it. [13]
 
 ## Confirmed
 
@@ -100,6 +113,7 @@ items.
 - Microsoft's guidance is to install the latest .NET Framework security update on servers hosting ASP.NET applications and restart them, or to update third-party ASP.NET applications to a version that includes the fix. [1] [4]
 - Microsoft's record carries no count of affected customers, and the company declined to answer The Register's questions, including how many organizations were compromised. [1] [5]
 - Huntress's counts, which it revises in place: 532 servers in about 465 organizations (under 352 partners) at 2026-12-09 16:37 UTC, 1,579 servers in about 1,437 organizations across 950 partners at 21:00 UTC, and 2,261 hosts at 2026-12-10 02:30 UTC. [4]
+- The same count, revised again: at least 3,395 servers in about 3,066 organizations across 1,584 partners as of 2026-12-12 13:33 UTC. [4]
 - Huntress says most compromised servers were probed and nothing more: attackers confirmed execution with commands such as `whoami`, `echo RCE:&set /a` and `whoami > C:\Windows\Temp\KB<digits>.tmp`, then moved on. [4]
 - In the incidents it investigated, Huntress reports no lateral movement, no credential access and no data theft. [4]
 - Huntress's detection note: each request that reaches the compiler makes the IIS worker start `vbc.exe` twice. [4]
@@ -116,6 +130,18 @@ Named parties and their stated findings.
 - Huntress observed tooling including GodPotato fetched with `certutil` for privilege escalation to SYSTEM, the Cygwin toolkit, Invoke-ConPtyShell, NukeRAT, and one PowerShell reverse shell on a domain controller that checked a SentinelOne rollback snapshot setting. [4]
 - Reporting attributes the discovery to Adam Kues of Searchlight Cyber, working with OpenAI, who reported it to Microsoft on 2026-12-02. Reports also name Exchange (Outlook on the web), RD Web Access, WSUS and Citrix portals among exposed products, and say the exploit needs legacy path handling, which is on by default and for applications targeting a framework older than 4.6.2. [4] [5]
 - Huntress's technical account of the chain: ASP.NET writes a page's file name into generated code as a comment, the name comes from the request path unescaped, a path longer than 259 characters skips the framework's suspicious-path check, and a compressed `.aspx` file under WinSxS has no language declaration so it is compiled as VB.NET. [4]
+- ESET assesses that NemesIIS Autohunt supports both attacker-specified targets and automatic victim selection, and that in automatic mode it chooses a country with roughly a 70 percent probability from a preferred list of 34, including the United States, China, Russia, the United Kingdom, France, Germany, the Netherlands, Canada, Australia and Japan, and roughly 30 percent from a further 74 countries. [12] [13]
+- ESET assesses the automatic path as downloading the chosen country's IP zone list from the legitimate ipdeny.com service, selecting a random /16 block, scanning it on ports 80 and 443 with 512 concurrent threads, fingerprinting the hosts for IIS and ASP.NET, exploiting CVE-2026-142748, dropping a downloader and reporting success to `x.trustx[.]cc/iispost.php`. [12] [13]
+- ESET says the worm's progress and status messages are all in Simplified Chinese and that this suggests a Chinese-speaking author. That is a claim about the language in the binary, not an attribution of the campaign. [12] [13]
+- ESET published indicators: `sihosts.exe` (SHA-1 DC7354F29D4C16DD1311F0FE6CCA734D297C321B) and `iis.exe` (SHA-1 9F958B7BC46E3F8CBF64A56523D261524F4F1D6E), download servers `i.jiancai008[.]com`, `i.zhzy999[.]net` and `x.trustx[.]cc`, and the reporting endpoint `x.trustx[.]cc/iispost.php`. [12] [14]
+- Beazley's advisory carries SHA-256 hashes for the same two files, 02c28d2dc4913434607a15947b93dc7c6185f7009f190bac8fc648e2d681fd41 for `sihosts.exe` and 3915ffe2f8f9bf922b3c2932bc36567d3502eb3d4ea39c6227ebb178715e5647 for `iis.exe`, credited to ESET. Keep the two hash sets apart, since one is SHA-1 and the other SHA-256. [14]
+- BleepingComputer reports that ESET did not name or describe the next-stage payload, that it asked ESET for it, and that Blackfish Security's separate fileless malware and miner report has no established connection to Autohunt. [13]
+- As reported by The Hacker News, relaying each party: Acronis counts at least eight operations using the exploit within 48 hours of the Microsoft fix, delivering Cobalt Strike, a cloud credential harvester, an infostealer with remote access capability, two competing cryptominers, a downloader that removes rival miners, a DDoS botnet recruiter and WinWatchdog, a tool that terminates security software. [15]
+- As reported by The Hacker News: Palo Alto Networks Unit 42, Sophos and ThreatDown describe attacks deploying the Mallox and Weaxor ransomware families and Sorry, delivered through an in-memory loader, with one cluster creating a hidden local administrator account named `nmsadm` and enabling RDP and a WinRM listener. [15]
+- As reported by The Hacker News: SOCRadar says exploitation began within hours of the first public proof of concept on 2026-12-09, targeted nearly 78 US government agencies to plant persistent web shells on 92 hosts, and that code execution is confirmed at 96 organizations. One web shell read the auto-generated ASP.NET MachineKey, which allows code execution regardless of whether NemesIIS itself has been patched. [15]
+- As reported by The Hacker News: SOCRadar says the markers in one cluster's working directory are consistent with an agentic offensive framework rather than manual work, and states its own limit in the same breath, that the language of the notes may reflect how the operator instructed the agent and is not an attribution on its own. [15]
+- As reported by The Hacker News: SOCRadar also describes an AI-assisted actor running from a server in Singapore that planted in-memory loaders on 532 internet-facing IIS servers across 56 countries, moved into the internal networks of 23 organizations, and harvested domain credentials, mailboxes, cloud keys and databases, with a mass run against 25,405 IIS endpoints on 2026-12-10, and says the same server ran ARTEX. [15]
+- As reported by The Hacker News: Previdian counts more than 289,100 exploitation attempts from 3,647 unique attacker IP addresses across 76 countries, and Arctic Wolf Labs reports 34,794 HTTP events across 124 payload families. [15]
 
 ## Alleged
 
@@ -133,8 +159,24 @@ having been taken, and no source publishes how often that happened. [4] [7] Four
 community page at nemesiis.org is a snapshot dated 2026-12-08 that still says there is no
 reported exploitation and that the CVE is not in KEV, so do not cite it for currency. [6]
 Separately, CVE-2026-145705 ("iis2bleed") is a distinct HTTP.sys information disclosure that
-can leak `web.config` including machine keys, and patching it is good advice, but it is not
-part of this exploitation and should not be merged with it. [9]
+can leak `web.config` including machine keys, and patching it is good advice, but it is not part of this exploitation and should not be merged with it. [9]
+New on 2026-12-14 and 2026-12-15: the story has stopped being only a wave and acquired a worm.
+What that changes is the supply of new victims, because the worm does not need a human to start
+the next one. What it does not change is the remedy, which is still patch, reboot and rotate the
+machine key. Four things to keep precise. First, the worm's existence and its mechanics rest on
+ESET alone, and the outlets that carry it relay ESET rather than reproduce it, so it is an
+assessment by one party and should be named as ESET's. [12] [13] Second, nobody has named or
+described the next-stage payload, so no claim about what the worm ultimately installs is
+supported. [13] Third, the Simplified Chinese strings support the narrow claim that the author
+writes in that language, which is not an attribution, and no source read here attributes the
+campaign to anyone. [12] [13] Fourth, the AI-assisted framing is several separate claims wearing
+one coat: SOCRadar's markers for an agentic offensive framework, an ARTEX deployment on the same
+server as one IIS cluster, and a count of 81 US government servers breached in under 13 hours.
+SOCRadar states its own limit, that the note language is not an attribution, and the show should
+repeat that limit rather than the framing. [15] Separately, secondary sources describe an
+out-of-band IIS update, CVE-2026-105519, on 2026-12-10 with a warning that restarting IIS or
+recycling application pools is not enough without a full server reboot. That was seen only in
+secondary summaries, so it stays on the verify list rather than in the body as a fact. [15]
 
 ## Controls
 
@@ -173,3 +215,7 @@ names come from `data/cis_controls.yaml` in this repository.
 9. [Binary Defense: NemesIIS and iis2bleed, Remote Code Execution Risk on Microsoft IIS](https://binarydefense.com/resources/blog/nemesiis-cve-2026-142748-remote-code-execution-in-classic-asp-net-on-iis). Published 2026-12-09 or later, read 2026-12-10 via search result summary only, not fetched in full. Tier: vendor research, iis2bleed detail unverified.
 10. [Searchlight Cyber: NemesIIS research](https://www.slcyber.io/research/nemesiis). Read 2026-12-10 via search result summary only, not fetched in full. Tier: vendor research (the reporting party).
 11. [Prophet Security: NemesIIS, how to check IIS exposure and hunt exploitation](https://www.prophetsecurity.ai/blog/nemesiis). Read 2026-12-10 via search result summary only, not fetched in full. Tier: vendor research.
+12. [ESET Research: NemesIIS Autohunt thread](https://x.com/ESETresearch/status/2132531269439197588). Posted 2026-12-14 17:40 UTC, read 2026-12-15 through search-result snippets and a secondary reproduction of the indicators rather than a fetch. Tier: vendor research.
+13. [BleepingComputer: Hackers automate NemesIIS exploitation with self-spreading malware](https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/). Published 2026-12-15, read 2026-12-15. Tier: reporting.
+14. [Beazley Security: NemesIIS advisory BSL-A1259](https://labs.beazley.security/advisories/BSL-A1259). Published 2026-12-08, updated 2026-12-14, read 2026-12-15 via a search-result snippet only, not fetched in full. Tier: vendor advisory (insurer).
+15. [The Hacker News: Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers](https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html). Published 2026-12-15, read 2026-12-15. Tier: reporting. Relays the vendor findings from ESET, Previdian, Huntress, Acronis, Unit 42, Sophos, ThreatDown, Arctic Wolf and SOCRadar.
