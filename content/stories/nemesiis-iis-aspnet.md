@@ -19,13 +19,13 @@ open_questions:
     check: "The MSRC update guide record and the CISA KEV entry [1] [3]."
     closed: null
     answer: ""
-    note: "Read 2026-12-10: MSRC shows publiclyDisclosed: No, exploited: No, latestSoftwareRelease: Exploitation More Likely, severity Critical, 9.8. Superseded the same day: a later read of the MSRC record on 2026-12-10 shows exploited: Yes, with latestRevisionDate still 2026-12-09, so the flag changed without a new revision date [1]."
+    note: "Read 2026-12-10: MSRC shows publiclyDisclosed: No, exploited: No, latestSoftwareRelease: Exploitation More Likely, severity Critical, 9.8. Superseded the same day: a later read of the MSRC record on 2026-12-10 shows exploited: Yes, with latestRevisionDate still 2026-12-09, so the flag changed without a new revision date [1]. Re-read 2026-12-15 through the MSRC Security Update Guide API, because the web page renders only with JavaScript: exploited reads Yes, publiclyDisclosed reads No, latestRevisionDate is still 2026-12-09, latestSoftwareRelease is Exploitation More Likely, and nothing beyond the update guide was published. So the flag changed to Yes without a new revision date and Microsoft has said nothing further. Answerable on air."
   - q: "How many organizations were hit in total, against one vendor's telemetry?"
     raised: 11
     check: "Huntress's post revisions, and whether GreyNoise, watchTowr or CISA publish a count [3] [4] [5]."
     closed: null
     answer: ""
-    note: "Huntress is the only party publishing counts so far, and it revises them: 532 servers on 2026-12-09 16:37 UTC, 1,579 on 2026-12-09 21:00 UTC, 2,261 hosts on 2026-12-10 02:30 UTC [4]."
+    note: "Huntress is the only party publishing counts so far, and it revises them: 532 servers on 2026-12-09 16:37 UTC, 1,579 on 2026-12-09 21:00 UTC, 2,261 hosts on 2026-12-10 02:30 UTC [4]. Updated 2026-12-15: Huntress's own figure has moved again, to at least 3,395 servers in about 3,066 organizations across 1,584 partners as of 2026-12-12 13:33 UTC, and still nobody else publishes a victim count. Previdian counts 289,100 exploitation attempts from 3,647 addresses in 76 countries, which is attacker-side rather than victim-side."
   - q: "On how many servers was an ASP.NET machine key actually taken, as opposed to code execution being confirmed?"
     raised: 11
     check: "Huntress's post and its GitHub IOC repository; Recon InfoSec's write-up [4] [7]."
@@ -43,7 +43,7 @@ open_questions:
     check: "Vendor guidance and CISA's required action [1] [3] [7]."
     closed: null
     answer: ""
-    note: "Unknown as of 2026-12-10."
+    note: "Unknown as of 2026-12-10. Checked 2026-12-15: CISA's KEV required action for CVE-2026-142748 says to apply mitigations in accordance with vendor instructions under BOD 26-04, and does not mention key rotation, so no guidance requires it and nobody has said how many have done it."
 verify:
   - "The Huntress counts change with every revision of its post. Re-read before quoting a number on air, and never merge the 2026-12-09 and 2026-12-10 figures into one."
   - "Huntress's live post was blocked by bot protection to the research host on 2026-12-10 and was read from a Wayback snapshot of that date. Cite it as archived if the wording matters."
