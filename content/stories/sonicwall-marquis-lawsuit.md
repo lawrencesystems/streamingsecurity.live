@@ -19,14 +19,14 @@ open_questions:
     check: "The CourtListener docket [2]."
     closed: null
     answer: ""
-    note: "Read 2026-12-10: the court denied SonicWall's motion to transfer venue on 2026-09-28 (Dkt. 24). Dkt. 29, filed 2026-11-23, is labelled 'Dismiss', and Dkt. 30, entered 2026-12-08, is an 'Order Governing Proceedings'. Neither has public text, so what they ask for or order is not known [2]."
+    note: "Read 2026-12-10: the court denied SonicWall's motion to transfer venue on 2026-09-28 (Dkt. 24). Dkt. 29, filed 2026-11-23, is labelled 'Dismiss', and Dkt. 30, entered 2026-12-08, is an 'Order Governing Proceedings'. Neither has public text, so what they ask for or order is not known [2]. Updated 2026-12-15: the publicly readable docket shows the venue fight and a settlement track in the related case, not root cause. SonicWall's motion to transfer to the Northern District of California, Dkt. 8, was denied on 2026-09-28 with the opinion published (Dkt. 24), and the docket's last entry date is 2026-11-03. In the related In Re Marquis Software Solutions Data Breach Litigation, 4:25-cv-01277, the court granted a stay as to Marquis on 2026-11-29 and ordered plaintiffs to move for preliminary approval of a class action settlement by 2026-12-28, so the substance is heading to a settlement rather than into the record."
 verify:
   - "Affected count: the EP1 notes say at least 400,000 people per the Texas AG listing, and the show said 400,000 in Texas. Both follow TechCrunch's 2026-02-24 article, which credits 400,000 across the U.S. to a Texas attorney general listing [1]. TechCrunch's own 2025-12-03 article gives 400,000 as a total across Iowa, Maine, Texas, Massachusetts and New Hampshire filings [7]. The Texas figure is 354,289 Texans, per a breach tracker citing the Texas AG [8]. The AG's own listing could not be read on 2026-12-10."
   - "'Fewer than 5%': SonicWall's change log says <5% of firewalls [4], and The Register quotes SonicWall as fewer than 5 percent of its firewall installed base [6]. 'Fewer than 5% of backup files', as in the EP1 notes, is TechCrunch's wording [1]."
   - "'Every customer's backup files were stolen': SonicWall says an unauthorized party accessed backup files for all customers who have used its cloud backup service [4]. That is every cloud backup customer, not every customer, and SonicWall says accessed."
   - "The serial-number method: on air it was told as established. It is Marquis's allegation [1] [3]. SonicWall's public findings say the access used an API call and give no mechanism [5]."
   - "CIS 11.2 in the EP1 notes reads 'protecting backups', but 11.2 is Perform Automated Backups. Protecting backup data is 11.3, Protect Recovery Data, which this page uses."
-lastmod: 2026-12-10
+lastmod: 2026-12-15
 ---
 
 ## What happened

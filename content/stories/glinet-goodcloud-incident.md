@@ -19,13 +19,13 @@ open_questions:
     check: "The notice's Updated line and its link to forum post 73070/34 [2]."
     closed: null
     answer: ""
-    note: "Read 2026-12-10: the notice still says Updated November 26, 2026, and still carries the link."
+    note: "Read 2026-12-10: the notice still says Updated November 26, 2026, and still carries the link. Re-read 2026-12-15: the notice still reads Issued November 20, 2026, Updated November 26, 2026 (UTC), so there has been no revision in nineteen days."
   - q: "How many devices were compromised, and how many did GL.iNet's own connections reach?"
     raised: 11
     check: "The timeline page [1] and the notice [2]."
     closed: null
     answer: ""
-    note: "Neither page gives a count as of 2026-12-10."
+    note: "Neither page gives a count as of 2026-12-10. Re-read 2026-12-15: the notice still says it is continuing to determine the number of affected devices, so the count is unanswered by the vendor's own statement."
   - q: "How did GL.iNet open the shells, what did it run through them, and did device owners authorize it?"
     raised: 11
     check: "The timeline page [1]; BleepingComputer lists these as unanswered [4]."
@@ -37,24 +37,24 @@ open_questions:
     check: "The timeline page [1], the notice [2], and RemoteToHome's findings [3]."
     closed: null
     answer: ""
-    note: "GL.iNet says it is still investigating the entry point [1]."
+    note: "GL.iNet says it is still investigating the entry point [1]. Re-read 2026-12-15: GL.iNet's timeline records firmware released on 2026-11-24 18:01 adding removal of urandom_seed, and the notice still says the entry point is under investigation."
   - q: "Were the computers attached to affected KVMs accessed?"
     raised: 11
     check: "The timeline page [1] and the notice [2]."
     closed: null
     answer: ""
-    note: "BleepingComputer reports GL.iNet has not yet determined this [4]."
+    note: "BleepingComputer reports GL.iNet has not yet determined this [4]. Re-read 2026-12-15: the notice lists whether computers connected to affected KVMs were accessed as still being determined."
   - q: "Has CISA published anything on the incident?"
     raised: 11
     check: "cisa.gov advisories and alerts; GL.iNet says it is engaging with CISA [1]."
     closed: null
     answer: ""
-    note: ""
+    note: " Checked 2026-12-15: no CISA advisory or alert on GL.iNet was located, and no GL.iNet product appears in KEV catalog version 2026.12.11, which has 1,826 entries. GL.iNet's 2026-12-04 timeline says it notified U.S. law enforcement and is engaging with CISA, so the agency's own publication is the outstanding piece. Answerable on air as nothing published."
 verify:
   - "RemoteToHome's counts change between reads: 216 routers reached and 175 affected as of the repo's 2026-12-09 review. Re-read before quoting a number on air."
   - "That a GL.iNet staff account called 170.39.226.219 malicious on 2026-11-21. This comes from the intake research and was not re-read for this page."
   - "Whether the forensic firm is now retained. The 2026-12-04 timeline says GL.iNet is in the process of retaining one; the EP11 sheet says it is retained."
-lastmod: 2026-12-10
+lastmod: 2026-12-15
 ---
 
 ## What happened
