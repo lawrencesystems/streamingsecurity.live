@@ -37,7 +37,7 @@ open_questions:
     check: "The timeline page [1], the notice [2], and RemoteToHome's findings [3]."
     closed: null
     answer: ""
-    note: "GL.iNet says it is still investigating the entry point [1]. Re-read 2026-12-15: GL.iNet's timeline records firmware released on 2026-11-24 18:01 adding removal of urandom_seed, and the notice still says the entry point is under investigation."
+    note: "GL.iNet says it is still investigating the entry point [1]. Re-read 2026-12-15: GL.iNet's timeline records firmware on 2026-11-24 18:01 adding removal of urandom_seed, and a further 10 router models on 2026-12-01 for a suspected infection path, while the notice still says the entry point is under investigation."
   - q: "Were the computers attached to affected KVMs accessed?"
     raised: 11
     check: "The timeline page [1] and the notice [2]."
@@ -49,11 +49,12 @@ open_questions:
     check: "cisa.gov advisories and alerts; GL.iNet says it is engaging with CISA [1]."
     closed: null
     answer: ""
-    note: " Checked 2026-12-15: no CISA advisory or alert on GL.iNet was located, and no GL.iNet product appears in KEV catalog version 2026.12.11, which has 1,826 entries. GL.iNet's 2026-12-04 timeline says it notified U.S. law enforcement and is engaging with CISA, so the agency's own publication is the outstanding piece. Answerable on air as nothing published."
+    note: " Checked 2026-12-15: no CISA advisory or alert on GL.iNet was located, and no GL.iNet product appears in KEV catalog version 2026.12.11, which has 1,826 entries. GL.iNet's 2026-12-04 timeline says it notified U.S. law enforcement and is engaging with CISA, so the agency's own publication is the outstanding piece. Answerable on air as nothing published. Re-read later the same day in catalog version 2026.12.15, 1,828 entries: still no GL.iNet or GoodCloud entry."
 verify:
-  - "RemoteToHome's counts change between reads: 216 routers reached and 175 affected as of the repo's 2026-12-09 review. Re-read before quoting a number on air."
+  - "RemoteToHome's counts change between reads: 216 routers reached and 175 affected as of the repo's 2026-12-09 review. Re-read before quoting a number on air. Re-read 2026-12-15: still 216 and 175, so the field survey has not moved since 2026-11-27 [3]."
   - "That a GL.iNet staff account called 170.39.226.219 malicious on 2026-11-21. This comes from the intake research and was not re-read for this page."
-  - "Whether the forensic firm is now retained. The 2026-12-04 timeline says GL.iNet is in the process of retaining one; the EP11 sheet says it is retained."
+  - "Whether the forensic firm is now retained. The 2026-12-04 timeline says GL.iNet is in the process of retaining one; the EP11 sheet says it is retained. Re-read 2026-12-15: the timeline page still reads 'in the process of retaining a forensic firm through our legal counsel', so the vendor's own word is still the earlier state [1]."
+  - "The repo's own last-reviewed line now reads 2026-12-15 09:25 UTC. Quote that line rather than the date of the finding you are citing [3]."
 lastmod: 2026-12-15
 ---
 
@@ -95,6 +96,12 @@ All times UTC.
 - **2026-12-03:** RemoteToHome shows in its lab that a redirected shell hands root to whoever answers. [3]
 - **2026-12-04:** GL.iNet's timeline update admits the shells were its own. [1]
 - **2026-12-05:** BleepingComputer reports the admission. [4]
+- **2026-12-08:** A GL.iNet staff post that said "This command was executed by us" loses that paragraph, as recorded by RemoteToHome from its saved copies. [3]
+- **2026-12-09:** RemoteToHome reads the GL-MT3000 4.11.3 cloud client against 4.11.2: the router still runs commands that arrive through GoodCloud without checking the sender, and three more AstroWarp commands now pass their input through a checker. GL.iNet staff confirm that an owner's remote-terminal and relay addresses are GL.iNet's. Four of the older backdoor's eight server names still resolve through Cloudflare. [3]
+- **2026-12-10:** RemoteToHome reads 4.11.4 and 4.11.5 on the GL-MT3000 and the GL-MT6000: the `virtual_ip_info` fix is in, and the trust in GoodCloud is unchanged. GL.iNet staff posts a DPI signature database dated 2026-02-26. [3]
+- **2026-12-11:** RemoteToHome finds that the management interface's own password change still checks the old password while the cloud's password setting does not. GL.iNet's advisories page is updated: 4.11.4 resolved, a remote-terminal fix line, and an RM4PE row added and then removed. [3]
+- **2026-12-13:** RemoteToHome corrects the first affected release to the earliest one it found the flaw in, GL-MT3000 4.7.0 of 2024-12-05. [3]
+- **2026-12-15:** GL.iNet staff say GoodCloud's main switch keeps its value on an upgrade with Keep Settings, and that the two remote-terminal settings at 1 do not enable remote SSH or web access while that switch is off. RemoteToHome's read of the 4.11.4 image is consistent with that. [3]
 
 ## Confirmed
 
@@ -106,6 +113,8 @@ Facts that stand on a primary record or on two independent parties.
 - As read on 2026-12-10, the security notice reads "Issued November 20, 2026 · Updated November 26, 2026 (UTC)". [2]
 - The notice links forum post 73070/34 as a community report that "documents unauthorized remote command access on a GoodCloud-connected router". [2]
 - No CVE identifiers are published. The notice says they are pending, and the Nov 24 advisories list four vdb-submit identifiers instead: 1112985, 1112986, 1112997 and 1113491. [2] [5]
+- Re-read 2026-12-15: the notice still reads "Issued November 20, 2026 · Updated November 26, 2026 (UTC)", its update history still ends at November 26, and it still links the community report as documenting unauthorized remote command access. It also now says official CVE identifiers "remain subject to assignment/publication confirmation" and that report titles and internal tracking references are not CVE numbers. [2]
+- As of 2026-12-15 the CISA KEV catalog, version 2026.12.15 with 1,828 entries, carries no GL.iNet or GoodCloud entry, and no CISA advisory on the incident was found. [6]
 
 ## Vendor-attested
 
@@ -136,7 +145,11 @@ supporting common customers. Where it labels a finding "Verified by us", that is
 - After a reboot the shell leaves one trace: an empty `/etc/mp_ip_mapping_info` dated November 20 or later, on a router that does not use AstroWarp. Verified by us. [3]
 - Reinstalling firmware with Keep Settings disabled is the only clean path after an indicator. Implants persisted across upgrades with Keep Settings on, and a factory reset alone left hidden folders behind. [3]
 - KVM firmware 1.10.3 removes an implant called "gl-helper" at boot and keeps no copy, so upgrading an infected KVM removes the evidence. Verified by us from the official images. [3]
-- The older backdoor fetched eight second-stage programs for four CPU types. Three of the names, `dropbeard`, `nftd` and `mwan3rtmond`, were in no clean-up it had read when it found them. Four of its eight server names still pointed to Cloudflare on December 9. [3] It reports backdoor files dated as early as September 2025. [2] [3]
+- The older backdoor fetched eight second-stage programs for four CPU types. Three of the names, `dropbeard`, `nftd` and `mwan3rtmon`, were in no clean-up it had read when it found them. [3] It reports backdoor files dated as early as September 2025. [2] [3]
+- Read 2026-12-15, and this is the sharpest finding on the page: the fixed firmware closed the one command the attack used, and left the trust model alone. In the GL-MT3000 4.11.3 cloud client, read on 2026-12-09 and holding for 4.11.4 and 4.11.5 on the GL-MT3000 and GL-MT6000 read on 2026-12-10, the router still carries out any command that reaches it through GoodCloud without checking who sent it: no signature, no account check, and none of the router's own remote-access switches consulted. That channel can set the router's root password, call any function of the local management interface at `/rpc` without logging in, start the remote-terminal program toward a host named in the message, or replace the firewall rule list with rules that accept traffic from the internet side. Verified by reading the compiled program's instructions, not by testing. [3]
+- Added 2026-12-11: the management interface's own password change, `system.set_password`, does still check the old password, but the cloud's password setting runs `passwd` directly with no old password, so that one function does not protect the first item above. Read in the compiled code of the GL-MT3000 and GL-MT6000 4.11.4 and 4.11.5; not tested. [3]
+- Added 2026-12-15: GL.iNet staff say GoodCloud's main switch, the `enable` setting in the cloud section of `gl-cloud`, keeps its value on an upgrade with Keep Settings, and that the two remote-terminal settings reading 1 does not enable remote SSH or web access while that switch is off. RemoteToHome's read of the 4.11.4 image fits: the start-up script returns unless the switch is 1, the image's own GoodCloud settings do not set it, and a first-boot script sets both remote-terminal settings to 1. It has not tested whether an upgrade can turn the main switch back on, which one owner reported for 4.11.0. Its advice stands: check the main switch after every upgrade. [3]
+- The living document now says GL.iNet has published its own reports on the command injection and on the remote terminal, so the weaknesses page no longer describes findings nobody at the vendor has confirmed. [3]
 
 ## Alleged
 
@@ -152,6 +165,14 @@ researchers had flagged as suspicious, and told customers two weeks later. [1] [
 BleepingComputer's framing, that the admission raises questions about how GL.iNet reached
 the devices and whether owners authorized it, matches the primaries. [4] Its router counts
 are RemoteToHome's first-sweep figures, and the current ones are higher. [3] [4]
+
+Added 2026-12-15: the shells are no longer the most interesting part of this story, the trust
+model is. Two weeks of reading the firmware found that the fixed builds still run any command
+that reaches a router through GoodCloud without checking who sent it, which means the same
+channel is one cloud-side mistake away from the same outcome. [3] That is the honest shape of
+the story for an audience of network people: the vendor fixed the specific hole and left the
+architecture that made it dangerous. It is still not proof of bad faith, and RemoteToHome has
+published no evidence that anyone but GL.iNet used the channel. [1] [3]
 
 ## Controls
 
@@ -180,7 +201,7 @@ and detect it.
 
 1. [GL.iNet: GoodCloud Security Incident: Timeline and Update](https://www.gl-inet.com/en-us/blogs/blog/goodcloud-security-incident-timeline-and-update-2026-12-04). Published 2026-12-04, read 2026-12-10. Tier: vendor advisory.
 2. [GL.iNet: Security Notice: GoodCloud Remote Management Incident](https://www.gl-inet.com/en-us/blogs/blog/glinet-security-notice-2026-11-20). Published 2026-11-20, updated 2026-11-26, read 2026-12-10. Tier: vendor advisory.
-3. [RemoteToHome Consulting: coordinated findings on the GL.iNet cloud incident](https://github.com/RemoteToHome-io/gl-security-incident-2026). Living document, last reviewed 2026-12-09 11:06 UTC, read 2026-12-10. Tier: independent testing.
+3. [RemoteToHome Consulting: coordinated findings on the GL.iNet cloud incident](https://github.com/RemoteToHome-io/gl-security-incident-2026). Living document, read 2026-12-10 at its 2026-12-09 11:06 UTC review and re-read 2026-12-15 at its 2026-12-15 09:25 UTC review, including `docs/open-weaknesses.md`, `docs/field-survey.md` and `docs/gl-statements.md`. Tier: independent testing.
 4. [BleepingComputer: GL.iNet admits using reverse shells on routers during breach response](https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/). Published 2026-12-05, read 2026-12-10. Tier: reporting.
 5. [GL.iNet: Security Advisories (Vulnerabilities and CVEs) Nov 24 2026](https://www.gl-inet.com/en-us/blogs/security-updates/security-advisories-vulnerabilities-and-cves-nov-24-2026). Published 2026-11-24, read 2026-12-10. Tier: vendor advisory.
 6. [GL.iNet Community: security notice topic](https://forum.gl-inet.com/t/2026-11-20-gl-inet-security-notice-goodcloud-kvm-routers/73056). Published 2026-11-20, read by the intake session (backlog row dated 2026-12-06), not re-read for this page. Tier: vendor advisory.
@@ -188,3 +209,4 @@ and detect it.
 8. [GL.iNet: CVE-issues repository](https://github.com/gl-inet/CVE-issues). Read by the intake session (backlog row dated 2026-12-06), not re-read for this page. Tier: vendor advisory.
 9. [Community advisory CSA-2026-01](https://gl-i.net/security/csa-2026-01/). Listed on the EP11 run of show; fetched and snapshotted, read 2026-12-10, but the claims citing it were not re-checked against that copy. Tier: opinion (community work, not a vendor tool).
 10. [Community triage script for CSA-2026-01](https://github.com/admonstrator/glinet-csa-2026-01). Listed on the EP11 run of show; fetched and snapshotted, read 2026-12-10, but the claims citing it were not re-checked against that copy. Tier: opinion (community work, not a vendor tool).
+11. [CISA: Known Exploited Vulnerabilities catalog, JSON feed](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json). Catalog version 2026.12.15, 1,828 entries, released 2026-12-15 17:48 UTC, read 2026-12-15. Tier: vendor advisory (US government).
