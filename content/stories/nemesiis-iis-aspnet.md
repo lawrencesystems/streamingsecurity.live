@@ -1,11 +1,11 @@
 ---
 title: "NemesIIS (CVE-2026-142748): mass exploitation of classic ASP.NET on IIS"
 slug: nemesiis-iis-aspnet
-draft: true
+draft: false
 status: developing
 summary: "A pre-authentication code injection flaw in classic ASP.NET on .NET Framework let an unauthenticated attacker run code on IIS servers with a single crafted request. Microsoft fixed it on 2026-12-08, exploitation began the next day, and by 2026-12-14 a self-spreading worm was automating the hunt. Stolen ASP.NET machine keys outlast the patch. By 2026-12-12 ransomware was being deployed through it, including on Windows Server 2012 R2 hosts that have no patch to apply, and CISA's KEV entry now flags known ransomware campaign use."
-episodes: []
-assigned: 11
+episodes: [11]
+assigned: null
 cves: ["CVE-2026-142748", "CVE-2026-145705", "CVE-2026-105519"]
 controls: ["3", "4", "7", "8", "12", "13", "16", "17", "18"]
 vendors: ["Microsoft"]
@@ -62,7 +62,8 @@ verify:
   - "The KEV ransomware field moved between reads. Catalog version 2026.12.09, read 2026-12-10, recorded unknown, and catalog version 2026.12.15, read 2026-12-15, records Known. Quote the catalog version with the flag, not the flag alone [17]."
   - "Huntress's partner count went down between updates: 1,656 as of 2026-12-10 per Belgium's CCB, 1,591 on 2026-12-11 and 1,584 on 2026-12-12. Do not read the series as growth [4] [21]."
   - "The Huntress post was read live on 2026-12-15 with no bot block, so the 2026-12-10 archived-read caveat applies only to the earlier version. The live post still reads as update #8 of 2026-12-12 [4]."
-lastmod: 2026-12-15
+  - "Said on air (EP11, about 5 min): the Huntress count as 'three thousand one hundred and seventy something' servers. The post's 2026-12-12 update reads at least 3,395 servers, and the 2026-12-10 read recorded 2,261 hosts. The transcript may have misheard the number; re-check the audio before quoting either figure."
+lastmod: 2026-12-17
 ---
 
 ## What happened
@@ -242,7 +243,14 @@ names come from `data/cis_controls.yaml` in this repository.
 
 ## On the show
 
-- **EP11:** `TODO: transcript not yet pulled`. Live stream Tue 2026-12-15 on the Lawrence Systems channel.
+- **EP11** (live stream 2026-12-15 on Lawrence Systems, upload 2026-12-17 on Streaming Security; times are from the upload, and who said what is inferred from the conversation, because the transcript does not mark speakers):
+  - The episode opened on what matters when everything is hyped, and put this story first for that reason (about 0 to 3 min). One host called it probably the biggest one of the year unless something happens in the final two weeks, and said a new worm report had come out that morning (about 3 min).
+  - One host said the Law of Collapsing Complexity "has really come to roost here", and relayed Jason Slagle's point that flaws once filed as three separate CVEs are now bundled into one chain CVE (about 2 to 4 min).
+  - One host said Windows patches are hard, with several reboots possible, against Linux patching, and that customers bound by SLA terms say they cannot take a system down while it is being exploited (about 1 to 3 min).
+  - Tom said he works at Huntress, which published the exploitation research, and gave the count he last shared as "three thousand one hundred and seventy something" servers (about 5 min). See verify.
+  - On the aftermath, one host said a patched server is not a clean one, the hosts talked about knowing what is exposed, and one described an RMM inventory check that port scanned clients' RMM addresses and found services that were not documented (about 9 min).
+  - The hosts mentioned a sysadmin who scanned and left a "hello" message on vulnerable IIS servers to tell their owners they were exposed (about 9 to 10 min).
+  - Later, asking who launches these attacks, one host said a non-zero number likely come from other machines that were already popped, and that a compromised host becomes a trusted IP to launch from (about 23 min).
 
 ## Corrections
 

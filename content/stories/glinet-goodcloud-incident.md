@@ -1,11 +1,11 @@
 ---
 title: "GL.iNet GoodCloud: the vendor's own root shells"
 slug: glinet-goodcloud-incident
-draft: true
+draft: false
 status: developing
 summary: "Attackers abused GL.iNet's GoodCloud cloud service in November 2026 to run commands as root on customer routers and KVMs. GL.iNet later confirmed that root shells to an address researchers had flagged as suspicious were its own remediation, sent in plain text."
-episodes: []
-assigned: 11
+episodes: [11]
+assigned: null
 cves: []
 controls: ["4", "6", "12", "13", "15", "17"]
 vendors: ["GL.iNet"]
@@ -55,7 +55,7 @@ verify:
   - "That a GL.iNet staff account called 170.39.226.219 malicious on 2026-11-21. This comes from the intake research and was not re-read for this page."
   - "Whether the forensic firm is now retained. The 2026-12-04 timeline says GL.iNet is in the process of retaining one; the EP11 sheet says it is retained. Re-read 2026-12-15: the timeline page still reads 'in the process of retaining a forensic firm through our legal counsel', so the vendor's own word is still the earlier state [1]."
   - "The repo's own last-reviewed line now reads 2026-12-15 09:25 UTC. Quote that line rather than the date of the finding you are citing [3]."
-lastmod: 2026-12-15
+lastmod: 2026-12-17
 ---
 
 ## What happened
@@ -191,7 +191,15 @@ and detect it.
 
 ## On the show
 
-- None yet. Assigned to EP11, live stream Tue 2026-12-15 on the Lawrence Systems channel.
+- **EP11** (live stream 2026-12-15 on Lawrence Systems, upload 2026-12-17 on Streaming Security; times are from the upload, and who said what is inferred from the conversation, because the transcript does not mark speakers):
+  - One host introduced GL.iNet as a popular vendor of KVMs and inexpensive travel routers moving into the business with GoodCloud, said the incident had been covered before and its short answer was that it got popped, and pointed to the vendor's debriefs and the community digging (about 10 to 11 min).
+  - The hosts put themselves in the victim's place: the cloud service gets popped, then a different set of IP addresses is seen probing your systems, and you would assume a second threat actor. One host said he would have bet on another threat actor every time (about 11 to 13 min).
+  - One host said the vendor's engineers were "just kind of probing around in people's things", and that it should not have taken days to say who the extra traffic was (about 12 to 15 min).
+  - One host recommended RemoteToHome's write-up on GitHub for the detail, credited it with the notes and the community work, and closed the episode by naming RemoteToHome again (about 12 to 13 min and about 32 to 33 min).
+  - The hosts framed the decision as upstream of the patch: whether a device should use the vendor's cloud service at all. Both talked about logging what a cloud or KVM service does, including the new UniFi remote access tool one host had been setting up and its session export option (about 14 to 15 min).
+  - One host named CIS 8.9, centralizing logs, and the hosts talked about Secure by Design, Secure by Demand and what one called "secure by death" for cloud services that disappear (about 15 to 17 min).
+  - On a comment that "you don't need a vulnerability when you have your own backdoor", one host said that is true (about 17 min).
+  - A chat question said GoodCloud-connected routers receive DPI data and updates even if the owner was not using GoodCloud; one host said he had not researched that (about 18 to 19 min). The hosts closed the segment on understanding what a vendor actually does rather than what it says (about 19 min).
 
 ## Corrections
 
