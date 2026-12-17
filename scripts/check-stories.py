@@ -281,8 +281,11 @@ def check(path, base):
 
     known = set(numbers)
     source_block = {no for _, lines in secs if _ == "Sources" for no, _l in lines}
+    _fm, _body, fm_end = split_page(text)
     for i, line in enumerate(text.split("\n"), start=1):
-        if i in source_block:
+        if i <= fm_end or i in source_block:
+            # Front matter lists such as episodes: [11] are YAML, not citations, and a
+            # body line is skipped when it sits inside the Sources block.
             continue
         for m in REF.finditer(line):
             if int(m.group(1)) not in known:
