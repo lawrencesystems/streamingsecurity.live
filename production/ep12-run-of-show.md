@@ -244,12 +244,19 @@ returns nothing in it, so no loop is marked closed on the strength of it. Tom wa
 call: name which of these closed and I will record each with its date. Every loop stays
 open until then.
 
-One loop is answered and is not carried below: 1Password. The root cause and remediation
-were published on 2026-12-17, which closes the loop from EP10 story 5 and the EP11 loop
-row. The backlog row records it.
+1Password is only half closed, and this sheet said otherwise until 2026-12-29. The root
+cause and remediation were published on 2026-12-17, which closes the "what was the root
+cause" question. Three questions on the story page are still open: whether an independent
+party has checked the claim that vault data was not taken, since CrowdStrike was engaged
+and has published nothing; how many customers were affected and who was notified, since
+there is still no count; and whether the AI-assistance assessment holds up, since
+1Password calls it an assessment and names nobody. Tom's Lawrence Systems video of
+2026-12-20, "1Password's Incident Was Preventable", is the on-air reference for this
+segment: https://youtu.be/TIRGkauQsJE
 
 | Loop | What to check before air | Control angle |
 |---|---|---|
+| 1Password | Three questions still open on the page. Whether an independent party has checked the vault-data claim, since CrowdStrike was engaged to validate and has published nothing as of 2026-12-17. How many customers were affected and who was notified, since there is still no count and 1Password says not all user records were downloaded. And whether the AI-assistance assessment holds up, since 1Password calls it an assessment and names nobody. The root-cause half is closed by the 2026-12-17 posts. On-air reference, Tom's video of 2026-12-20: https://youtu.be/TIRGkauQsJE | CIS 5.4, 6.8, 16.1, 16.11 |
 | Microsoft final post-incident report | Was due November 20. Check what it adds beyond the preliminary one, especially the bulkhead isolation that failed to contain the cascade and why Exchange Online could not fail out of the gateway. | CIS 4.1, 16.7, 17.x |
 | Azure API Management Classic | Whether Microsoft has published a public advisory or a CVE, whether the NSM attribution has been corroborated, and whether the deprecated endpoint produced any log anyone can read. | CIS 8.2, 8.5, 8.9, 8.11 |
 | Cleverbridge | Whether the company has said where the CVV was stored and for how long, how many customers are affected, and which merchants are downstream. Two notice texts still disagree on the field. | CIS 3.1, 3.12, 15.1, 15.4 |
