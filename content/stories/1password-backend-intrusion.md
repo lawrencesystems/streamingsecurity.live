@@ -71,21 +71,21 @@ and engaged CrowdStrike to validate its investigation, containment and remediati
 
 All times UTC, from the vendor's technical analysis. [2]
 
-- **Early November:** a recruiter approaches a 1Password developer on LinkedIn about a backend role at a large European fintech.
-- **2026-11-14:** the developer downloads a repository onto a personal computer and completes a live coding challenge. The download includes the threat actor's code.
-- **2026-11-14 to 2026-11-17:** the threat actor pivots over an established SSH connection from the personal computer to the developer's Linux work device, which runs only partial security tooling, and steals the GitHub CLI OAuth token.
-- **2026-11-17 20:35:39:** first use of the stolen token, from 45.155.39.82, with the user agent `credential-audit/1.0`.
-- **2026-11-17 20:43:32:** first repositories cloned, less than nine minutes after initial access. A second round follows on 2026-11-19 09:55:40.
-- **2026-11-19 04:23:14:** a hard-coded AWS service account key found in a cloned repository is tested. It could list file names in one non-production bucket and nothing else.
-- **2026-11-19 12:31:33:** broad REST API survey under `repository-audit-readonly`, then secret names and rulesets under `dump-assessment`, building a target list and reading protections first to avoid failures in the logs.
-- **2026-11-19 13:40:28:** first workflow overwritten on a new unprotected branch and run, with secrets printed into the job log in an encoded form that masking did not catch.
-- **2026-11-19 13:40:41:** first malicious tag pushed, `release/2026.11.19.dump-git`, authored by `dump-bot <dump-bot@localhost>`. Security note in the commit: the workflow had been rewritten to strip tests.
-- **2026-11-19 13:46:49:** the third build deploys to production, five pushes and three successful deployments in 21 minutes.
-- **2026-11-19 13:46:50 to 13:53:** export files written to storage and the first ones downloaded through the CDN.
-- **2026-11-19 14:11:** service rolled back, 24 minutes after the malicious version went live, 4 of those minutes being CDN propagation.
-- **2026-11-19 14:17 to 15:43:** failed re-deploy attempts in three repositories, a pivot to GitHub App private keys taken from workflow logs, and 11 attempts in under two minutes to unsuspend one of the apps.
-- **2026-11-20 to 2026-11-26:** credential replay against rotated and blocked credentials, probes of the removed route including `%256c` encoded variants, and polling with user agents such as `offline-dump-downloader`.
-- **2026-11-26 13:58:41:** last evidence of an access attempt, with the user agent `OpenCode-User/1.0`.
+- **Early November:** a recruiter approaches a 1Password developer on LinkedIn about a backend role at a large European fintech. [2]
+- **2026-11-14:** the developer downloads a repository onto a personal computer and completes a live coding challenge. The download includes the threat actor's code. [2]
+- **2026-11-14 to 2026-11-17:** the threat actor pivots over an established SSH connection from the personal computer to the developer's Linux work device, which runs only partial security tooling, and steals the GitHub CLI OAuth token. [2]
+- **2026-11-17 20:35:39:** first use of the stolen token, from 45.155.39.82, with the user agent `credential-audit/1.0`. [2]
+- **2026-11-17 20:43:32:** first repositories cloned, less than nine minutes after initial access. A second round follows on 2026-11-19 09:55:40. [2]
+- **2026-11-19 04:23:14:** a hard-coded AWS service account key found in a cloned repository is tested. It could list file names in one non-production bucket and nothing else. [2]
+- **2026-11-19 12:31:33:** broad REST API survey under `repository-audit-readonly`, then secret names and rulesets under `dump-assessment`, building a target list and reading protections first to avoid failures in the logs. [2]
+- **2026-11-19 13:40:28:** first workflow overwritten on a new unprotected branch and run, with secrets printed into the job log in an encoded form that masking did not catch. [2]
+- **2026-11-19 13:40:41:** first malicious tag pushed, `release/2026.11.19.dump-git`, authored by `dump-bot <dump-bot@localhost>`. Security note in the commit: the workflow had been rewritten to strip tests. [2]
+- **2026-11-19 13:46:49:** the third build deploys to production, five pushes and three successful deployments in 21 minutes. [2]
+- **2026-11-19 13:46:50 to 13:53:** export files written to storage and the first ones downloaded through the CDN. [2]
+- **2026-11-19 14:11:** service rolled back, 24 minutes after the malicious version went live, 4 of those minutes being CDN propagation. [2]
+- **2026-11-19 14:17 to 15:43:** failed re-deploy attempts in three repositories, a pivot to GitHub App private keys taken from workflow logs, and 11 attempts in under two minutes to unsuspend one of the apps. [2]
+- **2026-11-20 to 2026-11-26:** credential replay against rotated and blocked credentials, probes of the removed route including `%256c` encoded variants, and polling with user agents such as `offline-dump-downloader`. [2]
+- **2026-11-26 13:58:41:** last evidence of an access attempt, with the user agent `OpenCode-User/1.0`. [2]
 
 ## Confirmed
 
